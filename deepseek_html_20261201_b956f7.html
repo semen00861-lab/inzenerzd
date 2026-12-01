@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа ИНЖЕНЕРЖД</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #111111;
+            --card: #161616;
+            --line: #2a2a2a;
+            --accent: #d2ff00;
+            --text: #f0f0f0;
+            --text-dim: #888888;
+            --danger: #ff3b3b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: relative;
+            padding: 8rem 2rem 5rem;
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(210,255,0,0.06) 0%, transparent 60%),
+                linear-gradient(180deg, rgba(10,10,10,0.3) 0%, var(--black) 100%),
+                url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat;
+        }
+
+        header::after {
+            content: "RAIL // ENGINEERING";
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--text-dim);
+            opacity: 0.5;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: var(--text);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header h1 span { color: var(--accent); display: block; }
+
+        header p {
+            margin: 1.5rem auto 0;
+            max-width: 1200px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .tree-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2px;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            background: var(--line);
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        .branch {
+            background: var(--black);
+            padding: 2.5rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            position: relative;
+        }
+
+        .branch-header {
+            padding: 0 0 1.8rem 0;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--line);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .branch-header::after {
+            content: "///";
+            position: absolute;
+            top: 0; right: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .branch-header:hover::after { opacity: 1; }
+
+        .branch-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            transition: color 0.3s;
+        }
+
+        .branch-header:hover h2 { color: var(--accent); }
+
+        .branch-header .subtitle {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 2rem 1.8rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: var(--line);
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            background: #1a1a1a;
+            border-color: var(--accent);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px var(--accent);
+        }
+
+        .card:hover::before {
+            background: var(--accent);
+            width: 4px;
+        }
+
+        .card-icon {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--text-dim);
+            border: 1px solid var(--line);
+            transition: all 0.4s;
+        }
+
+        .card:hover .card-icon {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: rotate(-6deg) scale(1.08);
+        }
+
+        .card-body h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+            transition: color 0.3s;
+        }
+
+        .card:hover .card-body h3 { color: var(--accent); }
+
+        .card-body p {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        .expanded {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--black);
+            display: none;
+            overflow-y: auto;
+            opacity: 0;
+            transform: scale(0.92) translateY(30px);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .expanded.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .expanded-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+        }
+
+        .expanded-header {
+            position: relative;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .expanded-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--line);
+            background: var(--dark);
+            color: var(--text);
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            z-index: 20;
+        }
+
+        .expanded-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .expanded-hero {
+            height: 280px;
+            background: var(--card) center/cover no-repeat;
+            margin-bottom: 2rem;
+            border: 1px solid var(--line);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+        }
+
+        .expanded.active .expanded-hero {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .expanded-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 1rem;
+            color: var(--text);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s 0.2s, transform 0.6s 0.2s;
+        }
+
+        .expanded.active .expanded-title { opacity: 1; transform: translateY(0); }
+
+        .expanded-desc {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s 0.3s, transform 0.6s 0.3s;
+        }
+
+        .expanded.active .expanded-desc { opacity: 1; transform: translateY(0); }
+
+        .expanded-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s 0.35s, transform 0.6s 0.35s;
+        }
+
+        .expanded.active .expanded-content { opacity: 1; transform: translateY(0); }
+
+        .episodes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            background: var(--line);
+        }
+
+        .episode-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card);
+            padding: 1.5rem 1.8rem;
+            gap: 2rem;
+            transition: background 0.25s, transform 0.25s;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .expanded.active .episode-item {
+            animation: itemIn 0.5s forwards;
+        }
+
+        .expanded.active .episode-item:nth-child(1) { animation-delay: 0.4s; }
+        .expanded.active .episode-item:nth-child(2) { animation-delay: 0.47s; }
+        .expanded.active .episode-item:nth-child(3) { animation-delay: 0.54s; }
+        .expanded.active .episode-item:nth-child(4) { animation-delay: 0.61s; }
+        .expanded.active .episode-item:nth-child(5) { animation-delay: 0.68s; }
+        .expanded.active .episode-item:nth-child(6) { animation-delay: 0.75s; }
+        .expanded.active .episode-item:nth-child(7) { animation-delay: 0.82s; }
+
+        @keyframes itemIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .episode-item:hover {
+            background: #1e1e1e;
+            transform: translateX(6px);
+        }
+
+        .episode-info strong {
+            display: block;
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .episode-info p {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .watch-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--text-dim);
+            padding: 0.6rem 1.4rem;
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: all 0.25s;
+        }
+
+        .watch-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--black);
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s, visibility 0.4s;
+            backdrop-filter: blur(8px);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--line);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 5rem 1.5rem 3rem; }
+            .tree-container { padding: 0 0 2rem; }
+            .branch { padding: 1.5rem 1rem; }
+            .card { padding: 1.5rem 1.2rem; gap: 1rem; }
+            .card-icon { width: 44px; height: 44px; font-size: 1.4rem; }
+            .expanded-inner { padding: 3rem 1.2rem 4rem; }
+            .expanded-close { top: 1rem; right: 1rem; }
+            .episode-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .watch-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ПЛАТФОРМА <span>ИНЖЕНЕРЖД</span></h1>
+        <p>// инженерные решения на железнодорожном транспорте //</p>
+    </header>
+
+    <main class="tree-container">
+        <!-- ВЕТКА 1 -->
+        <div class="branch">
+            <div class="branch-header" data-key="institutes">
+                <h2>ГРУППЫ ИНСТИТУТОВ НОК</h2>
+                <span class="subtitle">Дублирование их новостей</span>
+            </div>
+            <div class="card" data-key="news-bg" data-title="Новостной фон инженерный блок" data-desc="Глубокий разбор по направлениям, новинки ВСМ, подборки, участие в конференциях, интервью, ролики, студенты, цитаты.">
+                <div class="card-icon">📡</div>
+                <div class="card-body">
+                    <h3>Новостной фон инженерный блок</h3>
+                    <p>Глубокий разбор по направлениям, новинки ВСМ, подборки, участие в конференциях, интервью, ролики, студенты, цитаты.</p>
+                </div>
+            </div>
+            <div class="card" data-key="funnel" data-title="Блок воронки новостей" data-desc="Предложите новость, о чем рассказать, стать соавтором.">
+                <div class="card-icon">🔻</div>
+                <div class="card-body">
+                    <h3>Блок воронки новостей</h3>
+                    <p>Предложите новость, о чем рассказать, стать соавтором.</p>
+                </div>
+            </div>
+            <div class="card" data-key="hands" data-title="Блок «Очумелые ручки»" data-desc="Фото, видео, репортаж с линии (необычных).">
+                <div class="card-icon">🛠️</div>
+                <div class="card-body">
+                    <h3>Блок «Очумелые ручки»</h3>
+                    <p>Фото, видео, репортаж с линии (необычных).</p>
+                </div>
+            </div>
+            <div class="card" data-key="people" data-title="Блок люди инженерного блока" data-desc="Истории успеха, биографии, доска почета и т.д.">
+                <div class="card-icon">👷</div>
+                <div class="card-body">
+                    <h3>Блок люди инженерного блока</h3>
+                    <p>Истории успеха, биографии, доска почета и т.д.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВЕТКА 2 -->
+        <div class="branch">
+            <div class="branch-header" data-key="ck-cbt-cir">
+                <h2>ГРУППЫ ЦК, ЦБТ, ЦИР</h2>
+                <span class="subtitle">Дублирование их новостей</span>
+            </div>
+            <div class="card" data-key="feedback" data-title="Блок обратной связи и предложений" data-desc="Чат для обсуждения (форум), форма для сотрудничества и предложений.">
+                <div class="card-icon">💬</div>
+                <div class="card-body">
+                    <h3>Блок обратной связи и предложений</h3>
+                    <p>Чат для обсуждения (форум), форма для сотрудничества и предложений.</p>
+                </div>
+            </div>
+            <div class="card" data-key="interactive" data-title="Блок интерактива с пользователем" data-desc="Опросы, викторины и т.д.">
+                <div class="card-icon">🎯</div>
+                <div class="card-body">
+                    <h3>Блок интерактива с пользователем</h3>
+                    <p>Опросы, викторины и т.д.</p>
+                </div>
+            </div>
+            <div class="card" data-key="history" data-title="Блок история развития" data-desc="Инженерные решения тогда и сейчас + факты.">
+                <div class="card-icon">📜</div>
+                <div class="card-body">
+                    <h3>Блок история развития</h3>
+                    <p>Инженерные решения тогда и сейчас + факты.</p>
+                </div>
+            </div>
+            <div class="card" data-key="projects" data-title="Блок ключевые проекты в деталях" data-desc="ВСМ, ЦКС, кванты, РСУДП и т.д.">
+                <div class="card-icon">🚄</div>
+                <div class="card-body">
+                    <h3>Блок ключевые проекты в деталях</h3>
+                    <p>ВСМ, ЦКС, кванты, РСУДП и т.д.</p>
+                </div>
+            </div>
+            <div class="card" data-key="platform" data-title="Блок о платформе" data-desc="Структура, что делаем, СМИ о нас.">
+                <div class="card-icon">🏗️</div>
+                <div class="card-body">
+                    <h3>Блок о платформе</h3>
+                    <p>Структура, что делаем, СМИ о нас.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВЕТКА 3 -->
+        <div class="branch">
+            <div class="branch-header" data-key="media">
+                <h2>ПЕЧАТНЫЕ ИЗДАНИЯ + СМИ</h2>
+                <span class="subtitle">Анонсы + новости инженерного блока</span>
+            </div>
+            <div class="card" data-key="mediacontent" data-title="Блок медиаконтента" data-desc="Программы, подкасты и т.д. Выпуски программы «Инженерный код» на РЖД ТВ.">
+                <div class="card-icon">🎬</div>
+                <div class="card-body">
+                    <h3>Блок медиаконтента</h3>
+                    <p>Программы, подкасты и т.д. Выпуски программы «Инженерный код» на РЖД ТВ.</p>
+                </div>
+            </div>
+            <div class="card" data-key="faq" data-title="Блок FAQ" data-desc="Ответы на вопросы, сотрудничество + участие.">
+                <div class="card-icon">❓</div>
+                <div class="card-body">
+                    <h3>Блок FAQ</h3>
+                    <p>Ответы на вопросы, сотрудничество + участие.</p>
+                </div>
+            </div>
+            <div class="card" data-key="simple" data-title="Блок просто о сложном" data-desc="Сложные термины на простых примерах.">
+                <div class="card-icon">💡</div>
+                <div class="card-body">
+                    <h3>Блок просто о сложном</h3>
+                    <p>Сложные термины на простых примерах.</p>
+                </div>
+            </div>
+            <div class="card" data-key="future" data-title="Блок взгляд в будущее" data-desc="Форсайты, новые технологии.">
+                <div class="card-icon">🔭</div>
+                <div class="card-body">
+                    <h3>Блок взгляд в будущее</h3>
+                    <p>Форсайты, новые технологии.</p>
+                </div>
+            </div>
+            <div class="card" data-key="education" data-title="Блок обучение" data-desc="Статьи, курсы, МК.">
+                <div class="card-icon">🎓</div>
+                <div class="card-body">
+                    <h3>Блок обучение</h3>
+                    <p>Статьи, курсы, МК.</p>
+                </div>
+            </div>
+            <div class="card" data-key="industry" data-title="Новости отрасли" data-desc="Ссылки на официальные сайты ключевых компаний отрасли: ТМХ, Московский метрополитен, Синара – Транспортные Машины.">
+                <div class="card-icon">🏭</div>
+                <div class="card-body">
+                    <h3>Новости отрасли</h3>
+                    <p>Ссылки на официальные сайты ключевых компаний отрасли.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="expanded" id="expanded">
+        <button class="expanded-close" id="expanded-close">&times;</button>
+        <div class="expanded-inner">
+            <div class="expanded-hero" id="expanded-hero"></div>
+            <div class="expanded-header">
+                <h2 class="expanded-title" id="expanded-title"></h2>
+                <p class="expanded-desc" id="expanded-desc"></p>
+            </div>
+            <div class="expanded-content" id="expanded-content"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 ПЛАТФОРМА ИНЖЕНЕРЖД // RAIL ENGINEERING</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var expanded = document.getElementById('expanded');
+            var overlay = document.getElementById('overlay');
+            var expTitle = document.getElementById('expanded-title');
+            var expDesc = document.getElementById('expanded-desc');
+            var expContent = document.getElementById('expanded-content');
+            var expHero = document.getElementById('expanded-hero');
+            var closeBtn = document.getElementById('expanded-close');
+
+            var heroImages = {
+                'institutes': 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=80',
+                'ck-cbt-cir': 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80',
+                'media': 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80',
+                'news-bg': 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80',
+                'funnel': 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+                'hands': 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=80',
+                'people': 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
+                'feedback': 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=80',
+                'interactive': 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80',
+                'history': 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1600&q=80',
+                'projects': 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80',
+                'platform': 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80',
+                'mediacontent': 'https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1600&q=80',
+                'faq': 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80',
+                'simple': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=80',
+                'future': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
+                'education': 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80',
+                'industry': 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1600&q=80',
+                'default': 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1600&q=80'
+            };
+
+            var mediaEpisodes = [
+                { title: "Выпуск 1: Сергей Виноградов (ВНИИЖТ)", desc: "Гость студии — Сергей Виноградов, генеральный директор АО «ВНИИЖТ», к.т.н., изобретатель. Обсуждение научно-технической политики, перспективных проектов и сотрудничества с отраслевыми институтами.", link: "https://rutube.ru/video/6e7a01aa9f309c43958098b7d934d12f/" },
+                { title: "Выпуск 4: Александр Долгий (НИИАС)", desc: "Александр Долгий, генеральный директор АО «НИИАС», рассказывает о передовых технологиях для ВСЖМ и новых возможностях для сети РЖД.", link: "https://rutube.ru/video/f44d8bfaca246316c701202f8a1a07b5/" },
+                { title: "Выпуск 6: Наталья Попова («Иннопрактика»)", desc: "Наталья Попова, первый заместитель генерального директора «Иннопрактики», обсуждает НИОКР, форсайты, кванты, беспилотные поезда и VR-технологии в железнодорожной отрасли.", link: "https://rutube.ru/video/6a3420b4c32da39c13b54bcc2186f1a5/" },
+                { title: "Выпуск 7: Виталий Градобоев (ЦАТ)", desc: "Виталий Градобоев, начальник Центра управления автотранспортом (ЦАТ) ОАО «РЖД», рассказывает о роли автотранспорта в холдинге, импортозамещении и инновациях.", link: "https://rutube.ru/video/c3f750a921373bcd0e356cf071984130/" },
+                { title: "Спецвыпуск: Совет главных инженеров РЖД", desc: "Выездное заседание Совета главных инженеров РЖД в Центре деловых связей ОЖД. Подробности — в спецвыпуске программы.", link: "https://rzdtv.ru/" }
+            ];
+
+            var printMedia = [
+                { title: "Газета «Гудок»", desc: "Главная отраслевая газета железнодорожников, издается с 1917 года. Публикует официальные новости ОАО «РЖД», аналитику и интервью с руководителями отрасли.", link: "https://gudok.ru/" },
+                { title: "Журнал «Железнодорожный транспорт»", desc: "Научно-технический журнал ОАО «РЖД». Публикует статьи о развитии инфраструктуры, подвижного состава, систем управления и цифровизации.", link: "http://www.zdt-magazine.ru/" },
+                { title: "Журнал «Автоматика, связь, информатика»", desc: "Научно-производственный журнал о системах автоматики, телемеханики и связи на железнодорожном транспорте.", link: "http://asi-rzd.ru/" },
+                { title: "Портал РЖД ТВ", desc: "Корпоративное телевидение холдинга. Новости, репортажи и документальные фильмы об инженерных решениях и людях отрасли.", link: "https://rzdtv.ru/" },
+                { title: "Программа «Инженерный код»", desc: "Совместный проект РЖД ТВ и Департамента технической политики. Интервью с разработчиками, разбор технологий и новости ВСМ.", link: "https://rzdtv.ru/category/inzhenernyj-kod/" },
+                { title: "Журнал «РЖД-Партнер»", desc: "Деловое издание о транспортном рынке. Аналитика, интервью с экспертами и новости логистики и инфраструктуры.", link: "https://www.rzd-partner.ru/" }
+            ];
+
+            var industryLinks = [
+                { title: "ТМХ (Трансмашхолдинг)", desc: "Ведущий в России и СНГ разработчик и производитель подвижного состава для железнодорожного и городского рельсового транспорта.", link: "https://tmholding.ru/" },
+                { title: "Московский метрополитен", desc: "Официальный сайт ГУП «Московский метрополитен». Новости, схемы линий, тарифы и информация для пассажиров.", link: "https://mosmetro.ru/" },
+                { title: "Синара – Транспортные Машины (СТМ)", desc: "Один из крупнейших российских холдингов транспортного машиностроения. Полный цикл локомотивов и путевых машин, с 2020 года — городской транспорт.", link: "https://sinaratm.ru/" }
+            ];
+
+            var instituteSocials = [
+                { title: "АО «ВНИИЖТ» — Telegram", desc: "Официальный канал Научно-исследовательского института железнодорожного транспорта. Новости науки, проектов и событий института.", link: "https://t.me/vniizht_rzd" },
+                { title: "АО «ВНИИЖТ» — ВКонтакте", desc: "Официальная страница ВНИИЖТ в социальной сети ВКонтакте.", link: "https://vk.com/vniizht" },
+                { title: "АО «НИИАС» — Telegram", desc: "Официальный канал Научно-исследовательского и проектно-конструкторского института информатизации, автоматизации и связи на железнодорожном транспорте.", link: "https://t.me/vniias_official" },
+                { title: "АО «ВНИКТИ» — Официальный сайт", desc: "Научно-исследовательский и конструкторско-технологический институт подвижного состава (г. Коломна). Публичных ссылок на соцсети не найдено — доступен официальный сайт.", link: "https://vnikti-kolomna.ru/" }
+            ];
+
+            function buildList(items, btnText) {
+                var html = '<ul class="episodes-list">';
+                items.forEach(function(item) {
+                    html += '<li class="episode-item">' +
+                        '<div class="episode-info">' +
+                        '<strong>' + item.title + '</strong>' +
+                        '<p>' + item.desc + '</p>' +
+                        '</div>' +
+                        '<a href="' + item.link + '" target="_blank" rel="noopener" class="watch-btn">' + btnText + ' →</a>' +
+                        '</li>';
+                });
+                html += '</ul>';
+                return html;
+            }
+
+            function openExpanded(key, title, desc, contentHTML) {
+                expHero.style.background = "url('" + (heroImages[key] || heroImages['default']) + "') center/cover no-repeat";
+                expTitle.textContent = title;
+                expDesc.textContent = desc;
+                expContent.innerHTML = contentHTML;
+
+                overlay.classList.add('active');
+                expanded.style.display = 'block';
+                void expanded.offsetWidth;
+                expanded.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeExpanded() {
+                expanded.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                setTimeout(function() {
+                    expanded.style.display = 'none';
+                }, 450);
+            }
+
+            document.querySelectorAll('.card').forEach(function(card) {
+                card.addEventListener('click', function() {
+                    var key = card.getAttribute('data-key');
+                    var title = card.getAttribute('data-title');
+                    var desc = card.getAttribute('data-desc');
+                    var contentHTML = '';
+
+                    if (key === 'mediacontent') {
+                        contentHTML = buildList(mediaEpisodes, 'Смотреть');
+                    } else if (key === 'industry') {
+                        contentHTML = buildList(industryLinks, 'Перейти');
+                    }
+
+                    openExpanded(key, title, desc, contentHTML);
+                });
+            });
+
+            document.querySelectorAll('.branch-header').forEach(function(header) {
+                header.addEventListener('click', function() {
+                    var key = header.getAttribute('data-key');
+                    var title = header.querySelector('h2').textContent;
+                    var subtitle = header.querySelector('.subtitle') ? header.querySelector('.subtitle').textContent : '';
+                    var contentHTML = '';
+
+                    if (key === 'institutes') {
+                        contentHTML = buildList(instituteSocials, 'Перейти');
+                    } else if (key === 'media') {
+                        contentHTML = buildList(printMedia, 'Перейти');
+                    } else if (key === 'ck-cbt-cir') {
+                        contentHTML = '<p style="font-family: \'JetBrains Mono\', monospace; color: #888; font-size: 0.85rem;">Раздел находится в разработке. Здесь будут собраны новости групп ЦК, ЦБТ и ЦИР.</p>';
+                    }
+
+                    openExpanded(key, title, subtitle, contentHTML);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeExpanded);
+            overlay.addEventListener('click', closeExpanded);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && expanded.classList.contains('active')) {
+                    closeExpanded();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
